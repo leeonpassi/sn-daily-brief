@@ -1,0 +1,127 @@
+{
+  "system_properties": [
+    {
+      "name": "x_snc_daily_brief.enabled",
+      "type": "boolean",
+      "value": "false",
+      "description": "Master enable/disable switch for Daily Brief application",
+      "suffix": ""
+    },
+    {
+      "name": "x_snc_daily_brief.collection_time",
+      "type": "string",
+      "value": "05:00:00",
+      "description": "Time when content collection job runs (HH:MM:SS)",
+      "suffix": ""
+    },
+    {
+      "name": "x_snc_daily_brief.send_time",
+      "type": "string",
+      "value": "06:00:00",
+      "description": "Time when newsletter is sent (HH:MM:SS)",
+      "suffix": ""
+    },
+    {
+      "name": "x_snc_daily_brief.youtube.main_channel",
+      "type": "string",
+      "value": "UCpBjaAFvcqeIaK_s6W4LqTw",
+      "description": "YouTube channel ID for main ServiceNow channel (@servicenow)",
+      "suffix": ""
+    },
+    {
+      "name": "x_snc_daily_brief.youtube.community_channel",
+      "type": "string",
+      "value": "",
+      "description": "YouTube channel ID for ServiceNow Community channel",
+      "suffix": ""
+    },
+    {
+      "name": "x_snc_daily_brief.youtube.docs_channel",
+      "type": "string",
+      "value": "",
+      "description": "YouTube channel ID for ServiceNow Docs channel",
+      "suffix": ""
+    },
+    {
+      "name": "x_snc_daily_brief.youtube.dev_channel",
+      "type": "string",
+      "value": "",
+      "description": "YouTube channel ID for ServiceNow Dev Program channel",
+      "suffix": ""
+    },
+    {
+      "name": "x_snc_daily_brief.content_age_hours",
+      "type": "integer",
+      "value": "24",
+      "description": "How many hours back to look for content (default: 24)",
+      "suffix": ""
+    },
+    {
+      "name": "x_snc_daily_brief.max_items_per_section",
+      "type": "integer",
+      "value": "5",
+      "description": "Maximum number of items to show per category in newsletter",
+      "suffix": ""
+    },
+    {
+      "name": "x_snc_daily_brief.max_items_total",
+      "type": "integer",
+      "value": "50",
+      "description": "Maximum total items per newsletter",
+      "suffix": ""
+    },
+    {
+      "name": "x_snc_daily_brief.from_email",
+      "type": "string",
+      "value": "brief@example.invalid",
+      "description": "From email address for newsletters",
+      "suffix": ""
+    },
+    {
+      "name": "x_snc_daily_brief.admin_email",
+      "type": "string",
+      "value": "",
+      "description": "Admin email for error notifications",
+      "suffix": ""
+    }
+  ],
+  "setup_instructions": [
+    "1. Navigate to System Properties > System Properties",
+    "2. For each property above:",
+    "   a. Click New",
+    "   b. Fill in Name, Type, Value, and Description",
+    "   c. Set Suffix (leave blank for most)",
+    "   d. Click Submit",
+    "3. Alternative: Use 'Create Property' UI action from Script Include",
+    "4. Test by reading property: gs.getProperty('x_snc_daily_brief.enabled')"
+  ],
+  "property_categories": {
+    "General": [
+      "x_snc_daily_brief.enabled",
+      "x_snc_daily_brief.from_email",
+      "x_snc_daily_brief.admin_email"
+    ],
+    "Scheduling": [
+      "x_snc_daily_brief.collection_time",
+      "x_snc_daily_brief.send_time"
+    ],
+    "YouTube Integration": [
+      "x_snc_daily_brief.youtube.main_channel",
+      "x_snc_daily_brief.youtube.community_channel",
+      "x_snc_daily_brief.youtube.docs_channel",
+      "x_snc_daily_brief.youtube.dev_channel"
+    ],
+    "Content Management": [
+      "x_snc_daily_brief.content_age_hours",
+      "x_snc_daily_brief.max_items_per_section",
+      "x_snc_daily_brief.max_items_total"
+    ]
+  },
+  "notes": [
+    "YouTube channel IDs must be in format: UCxxxxxxxxxxxxxxxxxx",
+    "To find channel IDs, view page source of YouTube channel page",
+    "Times are in 24-hour format (HH:MM:SS)",
+    "Content age is in hours (24 = last 24 hours)",
+    "Empty properties will be ignored by the application"
+  ]
+}

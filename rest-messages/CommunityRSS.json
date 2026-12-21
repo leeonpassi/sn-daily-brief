@@ -1,0 +1,73 @@
+{
+  "rest_message": {
+    "name": "x_snc_daily_brief.CommunityRSS",
+    "description": "Fetch RSS feeds from ServiceNow Community",
+    "accessible_from": "all",
+    "authentication": "inherit_from_parent",
+    "basic_auth_profile": "",
+    "http_methods": [
+      {
+        "name": "GetBlogs",
+        "http_method": "GET",
+        "endpoint": "https://www.servicenow.com/community/s/cgfwn76974/rss/Category?category.id=blogs&interaction.style=blog",
+        "http_headers": [
+          {
+            "name": "Accept",
+            "value": "application/xml"
+          },
+          {
+            "name": "User-Agent",
+            "value": "ServiceNow-DailyBrief/1.0"
+          }
+        ],
+        "authentication_type": "no_authentication",
+        "protocol_name": "https"
+      },
+      {
+        "name": "GetDeveloperBlog",
+        "http_method": "GET",
+        "endpoint": "https://www.servicenow.com/community/s/cgfwn76974/rss/board?board.id=developer-blog",
+        "http_headers": [
+          {
+            "name": "Accept",
+            "value": "application/xml"
+          },
+          {
+            "name": "User-Agent",
+            "value": "ServiceNow-DailyBrief/1.0"
+          }
+        ],
+        "authentication_type": "no_authentication",
+        "protocol_name": "https"
+      },
+      {
+        "name": "GetTraining",
+        "http_method": "GET",
+        "endpoint": "https://www.servicenow.com/community/s/cgfwn76974/rss/Category?category.id=training-and-certifications",
+        "http_headers": [
+          {
+            "name": "Accept",
+            "value": "application/xml"
+          },
+          {
+            "name": "User-Agent",
+            "value": "ServiceNow-DailyBrief/1.0"
+          }
+        ],
+        "authentication_type": "no_authentication",
+        "protocol_name": "https"
+      }
+    ]
+  },
+  "setup_instructions": [
+    "1. Navigate to System Web Services > Outbound > REST Message",
+    "2. Click New",
+    "3. Name: x_snc_daily_brief.CommunityRSS",
+    "4. Description: Fetch RSS feeds from ServiceNow Community",
+    "5. Accessible from: All application scopes",
+    "6. Click Submit and Stay",
+    "7. Under HTTP Methods, create each method listed above",
+    "8. For each method, add the specified HTTP headers",
+    "9. Test each method to verify connectivity"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "table_name": "x_snc_daily_brief_newsletter",
+  "label": "Daily Brief Newsletter",
+  "extends": "",
+  "is_extendable": false,
+  "create_module": true,
+  "fields": [
+    {
+      "column_name": "number",
+      "type": "string",
+      "max_length": 40,
+      "read_only": true,
+      "label": "Number",
+      "prefix": "BRIEF",
+      "auto_number": true
+    },
+    {
+      "column_name": "send_date",
+      "type": "glide_date_time",
+      "label": "Send Date",
+      "mandatory": true
+    },
+    {
+      "column_name": "content_items",
+      "type": "glide_list",
+      "label": "Content Items",
+      "reference": "x_snc_daily_brief_content"
+    },
+    {
+      "column_name": "recipient_count",
+      "type": "integer",
+      "label": "Recipient Count",
+      "default": 0
+    },
+    {
+      "column_name": "html_content",
+      "type": "html",
+      "label": "HTML Content"
+    },
+    {
+      "column_name": "status",
+      "type": "choice",
+      "label": "Status",
+      "choices": [
+        { "value": "draft", "label": "Draft" },
+        { "value": "sending", "label": "Sending" },
+        { "value": "sent", "label": "Sent" },
+        { "value": "failed", "label": "Failed" }
+      ],
+      "default": "draft"
+    },
+    {
+      "column_name": "error_message",
+      "type": "string",
+      "max_length": 4000,
+      "label": "Error Message"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "idx_send_date",
+      "fields": ["send_date"]
+    },
+    {
+      "name": "idx_status",
+      "fields": ["status"]
+    }
+  ]
+}

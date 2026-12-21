@@ -1,0 +1,78 @@
+{
+  "table_name": "x_snc_daily_brief_subscriber",
+  "label": "Daily Brief Subscriber",
+  "extends": "",
+  "is_extendable": false,
+  "create_module": true,
+  "fields": [
+    {
+      "column_name": "user",
+      "type": "reference",
+      "reference": "sys_user",
+      "label": "User",
+      "mandatory": false
+    },
+    {
+      "column_name": "email",
+      "type": "email",
+      "label": "Email Address",
+      "mandatory": false
+    },
+    {
+      "column_name": "active",
+      "type": "boolean",
+      "label": "Active",
+      "default": true
+    },
+    {
+      "column_name": "preferences",
+      "type": "string",
+      "max_length": 4000,
+      "label": "Preferences (JSON)",
+      "help_text": "JSON object containing user preferences for content categories"
+    },
+    {
+      "column_name": "subscribed_date",
+      "type": "glide_date_time",
+      "label": "Subscribed Date",
+      "read_only": true
+    },
+    {
+      "column_name": "unsubscribed_date",
+      "type": "glide_date_time",
+      "label": "Unsubscribed Date",
+      "read_only": true
+    }
+  ],
+  "business_rules": [
+    {
+      "name": "Validate Email or User",
+      "when": "before",
+      "insert": true,
+      "update": true,
+      "description": "Ensure either user or email is provided",
+      "script": "if (!current.user && !current.email) { gs.addErrorMessage('Either User or Email must be provided'); current.setAbortAction(true); }"
+    },
+    {
+      "name": "Set Subscribed Date",
+      "when": "before",
+      "insert": true,
+      "description": "Set subscribed date on insert",
+      "script": "current.subscribed_date = new GlideDateTime();"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "idx_user",
+      "fields": ["user"]
+    },
+    {
+      "name": "idx_email",
+      "fields": ["email"]
+    },
+    {
+      "name": "idx_active",
+      "fields": ["active"]
+    }
+  ]
+}

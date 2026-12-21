@@ -1,0 +1,48 @@
+{
+  "email_notification": {
+    "name": "ServiceNow Daily Brief",
+    "description": "Daily newsletter with ServiceNow content updates",
+    "table": "sys_user",
+    "send_when": "Event is fired",
+    "event_name": "x_snc_daily_brief.send_newsletter",
+    "active": false,
+    "category": "General",
+    "content_type": "text/html",
+    "generation_type": "engine",
+    "subject": "ServiceNow Daily Brief - ${mail_script:daily_brief_date}",
+    "from": "brief@example.invalid",
+    "recipients": {
+      "type": "subscription",
+      "method": "Query active subscribers from x_snc_daily_brief_subscriber table"
+    }
+  },
+  "setup_instructions": [
+    "1. Navigate to System Notification > Email > Notifications",
+    "2. Click New",
+    "3. Name: ServiceNow Daily Brief",
+    "4. Table: User [sys_user]",
+    "5. Send when: Event is fired",
+    "6. Event name: x_snc_daily_brief.send_newsletter",
+    "7. Check 'Active'",
+    "8. Subject: ServiceNow Daily Brief - ${mail_script:daily_brief_date}",
+    "9. Content type: HTML",
+    "10. In 'Who will receive' tab:",
+    "    - Add a condition to get subscribers",
+    "    - Option 1: Users in group 'Daily Brief Subscribers'",
+    "    - Option 2: Script to query x_snc_daily_brief_subscriber table",
+    "11. In 'What it will contain' tab:",
+    "    - Copy the HTML template from EmailTemplate.html",
+    "    - Reference mail scripts: ${mail_script:daily_brief_content} and ${mail_script:daily_brief_date}",
+    "12. Click Submit"
+  ],
+  "recipient_script": "// Script to get active subscribers\nvar subscribers = [];\nvar gr = new GlideRecord('x_snc_daily_brief_subscriber');\ngr.addQuery('active', true);\ngr.query();\nwhile (gr.next()) {\n    if (gr.user) {\n        // Internal user\n        subscribers.push(gr.user.toString());\n    } else if (gr.email) {\n        // External email\n        subscribers.push(gr.email.toString());\n    }\n}\nreturn subscribers;",
+  "notes": [
+    "Recipients can be managed via:",
+    "1. User Groups (easier management)",
+    "2. Direct query of subscriber table (more flexible)",
+    "3. Combination of both",
+    "",
+    "The HTML template uses mail scripts for dynamic content",
+    "Mail scripts are referenced as ${mail_script:script_name}"
+  ]
+}

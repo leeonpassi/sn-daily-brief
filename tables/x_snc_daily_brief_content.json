@@ -1,0 +1,107 @@
+{
+  "table_name": "x_snc_daily_brief_content",
+  "label": "Daily Brief Content",
+  "extends": "task",
+  "is_extendable": false,
+  "create_module": true,
+  "fields": [
+    {
+      "column_name": "number",
+      "type": "string",
+      "max_length": 40,
+      "read_only": true,
+      "label": "Number",
+      "prefix": "SNDB",
+      "auto_number": true
+    },
+    {
+      "column_name": "title",
+      "type": "string",
+      "max_length": 200,
+      "mandatory": true,
+      "label": "Title"
+    },
+    {
+      "column_name": "description",
+      "type": "string",
+      "max_length": 4000,
+      "label": "Description"
+    },
+    {
+      "column_name": "source_url",
+      "type": "url",
+      "max_length": 1024,
+      "mandatory": true,
+      "label": "Source URL"
+    },
+    {
+      "column_name": "source_type",
+      "type": "choice",
+      "label": "Source Type",
+      "choices": [
+        { "value": "community", "label": "Community" },
+        { "value": "youtube", "label": "YouTube" },
+        { "value": "training", "label": "Training" },
+        { "value": "release_notes", "label": "Release Notes" }
+      ]
+    },
+    {
+      "column_name": "source_category",
+      "type": "choice",
+      "label": "Source Category",
+      "choices": [
+        { "value": "developer", "label": "Developer" },
+        { "value": "training", "label": "Training" },
+        { "value": "product", "label": "Product" },
+        { "value": "community", "label": "Community" },
+        { "value": "documentation", "label": "Documentation" }
+      ]
+    },
+    {
+      "column_name": "publish_date",
+      "type": "glide_date_time",
+      "label": "Publish Date"
+    },
+    {
+      "column_name": "fetched_date",
+      "type": "glide_date_time",
+      "label": "Fetched Date",
+      "read_only": true
+    },
+    {
+      "column_name": "content_hash",
+      "type": "string",
+      "max_length": 64,
+      "label": "Content Hash",
+      "read_only": true,
+      "unique": true
+    },
+    {
+      "column_name": "included_in_digest",
+      "type": "boolean",
+      "label": "Included in Digest",
+      "default": false
+    },
+    {
+      "column_name": "active",
+      "type": "boolean",
+      "label": "Active",
+      "default": true
+    }
+  ],
+  "indexes": [
+    {
+      "name": "idx_content_hash",
+      "fields": ["content_hash"],
+      "unique": true
+    },
+    {
+      "name": "idx_publish_date",
+      "fields": ["publish_date"]
+    },
+    {
+      "name": "idx_included_in_digest",
+      "fields": ["included_in_digest"]
+    }
+  ]
+}

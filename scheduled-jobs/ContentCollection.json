@@ -1,0 +1,35 @@
+{
+  "scheduled_job": {
+    "name": "x_snc_daily_brief.ContentCollection",
+    "description": "Daily Brief - Content Collection Job",
+    "run_as": "System",
+    "run_type": "Daily",
+    "run_start": "2024-01-01 05:00:00",
+    "time_zone": "UTC",
+    "active": false,
+    "script": "// Daily Brief - Content Collection Job\nvar orchestrator = new DailyBriefOrchestrator();\norchestrator.runDailyCollection();"
+  },
+  "setup_instructions": [
+    "1. Navigate to System Scheduler > Scheduled Jobs > Scheduled Jobs",
+    "2. Click New",
+    "3. Fill in the following:",
+    "   - Name: x_snc_daily_brief.ContentCollection",
+    "   - Description: Daily Brief - Content Collection Job",
+    "   - Run as: System",
+    "4. In the 'When to run' section:",
+    "   - Select 'Run: Daily'",
+    "   - Set time to 05:00:00",
+    "   - Set timezone to UTC (or your preferred timezone)",
+    "5. Check 'Active'",
+    "6. In the 'Script' section, paste the script above",
+    "7. Click Submit",
+    "8. To test immediately, click 'Execute Now' from the form"
+  ],
+  "notes": [
+    "This job runs at 5:00 AM daily before the newsletter send job",
+    "It fetches content from Community RSS feeds and YouTube channels",
+    "Content is stored in the x_snc_daily_brief_content table",
+    "Duplicate detection is handled by content_hash field",
+    "Only content from the last 24 hours is stored"
+  ]
+}

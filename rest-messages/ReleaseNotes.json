@@ -1,0 +1,56 @@
+{
+  "rest_message": {
+    "name": "x_snc_daily_brief.ReleaseNotes",
+    "description": "Check ServiceNow release notes page for updates",
+    "accessible_from": "all",
+    "authentication": "inherit_from_parent",
+    "basic_auth_profile": "",
+    "http_methods": [
+      {
+        "name": "CheckLatestRelease",
+        "http_method": "GET",
+        "endpoint": "https://www.servicenow.com/now-platform/latest-release.html",
+        "http_headers": [
+          {
+            "name": "Accept",
+            "value": "text/html"
+          },
+          {
+            "name": "User-Agent",
+            "value": "ServiceNow-DailyBrief/1.0"
+          }
+        ],
+        "authentication_type": "no_authentication",
+        "protocol_name": "https"
+      },
+      {
+        "name": "CheckDocPortal",
+        "http_method": "GET",
+        "endpoint": "https://docs.servicenow.com/",
+        "http_headers": [
+          {
+            "name": "Accept",
+            "value": "text/html"
+          },
+          {
+            "name": "User-Agent",
+            "value": "ServiceNow-DailyBrief/1.0"
+          }
+        ],
+        "authentication_type": "no_authentication",
+        "protocol_name": "https"
+      }
+    ]
+  },
+  "setup_instructions": [
+    "1. Navigate to System Web Services > Outbound > REST Message",
+    "2. Click New",
+    "3. Name: x_snc_daily_brief.ReleaseNotes",
+    "4. Description: Check ServiceNow release notes page for updates",
+    "5. Accessible from: All application scopes",
+    "6. Click Submit and Stay",
+    "7. Under HTTP Methods, create each method listed above",
+    "8. Test methods to verify connectivity"
+  ],
+  "note": "This REST message returns HTML content, not RSS. Parsing logic will need to extract release information from the HTML structure or look for specific patterns."
+}

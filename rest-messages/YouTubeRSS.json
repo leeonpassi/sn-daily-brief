@@ -1,0 +1,87 @@
+{
+  "rest_message": {
+    "name": "x_snc_daily_brief.YouTubeRSS",
+    "description": "Fetch RSS feeds from YouTube channels",
+    "accessible_from": "all",
+    "authentication": "inherit_from_parent",
+    "basic_auth_profile": "",
+    "http_methods": [
+      {
+        "name": "GET",
+        "http_method": "GET",
+        "endpoint": "https://www.youtube.com/feeds/videos.xml?channel_id=${channel_id}",
+        "http_headers": [
+          {
+            "name": "Accept",
+            "value": "application/xml"
+          },
+          {
+            "name": "User-Agent",
+            "value": "ServiceNow-DailyBrief/1.0"
+          }
+        ],
+        "authentication_type": "no_authentication",
+        "protocol_name": "https",
+        "variables": [
+          {
+            "name": "channel_id",
+            "description": "YouTube channel ID",
+            "default_value": "UCpBjaAFvcqeIaK_s6W4LqTw"
+          }
+        ]
+      }
+    ]
+  },
+  "youtube_channels": {
+    "servicenow_main": {
+      "name": "@servicenow",
+      "channel_id": "UCpBjaAFvcqeIaK_s6W4LqTw",
+      "description": "Main ServiceNow YouTube channel"
+    },
+    "servicenow_community": {
+      "name": "@ServiceNowCommunity",
+      "channel_id": "UC_PLACEHOLDER_VERIFY_FROM_PAGE",
+      "description": "ServiceNow Community channel",
+      "note": "Extract channel ID from page source"
+    },
+    "servicenow_docs": {
+      "name": "@ServiceNowDocs",
+      "channel_id": "UC_PLACEHOLDER_VERIFY_FROM_PAGE",
+      "description": "ServiceNow Documentation channel",
+      "note": "Extract channel ID from page source"
+    },
+    "servicenow_dev_program": {
+      "name": "@ServiceNowDevProgram",
+      "channel_id": "UC_PLACEHOLDER_VERIFY_FROM_PAGE",
+      "description": "ServiceNow Developer Program channel",
+      "note": "Extract channel ID from page source"
+    }
+  },
+  "setup_instructions": [
+    "1. Navigate to System Web Services > Outbound > REST Message",
+    "2. Click New",
+    "3. Name: x_snc_daily_brief.YouTubeRSS",
+    "4. Description: Fetch RSS feeds from YouTube channels",
+    "5. Accessible from: All application scopes",
+    "6. Click Submit and Stay",
+    "7. Under HTTP Methods, create the GET method",
+    "8. Add variable: channel_id",
+    "9. Test with different channel IDs to verify",
+    "10. Update system properties with verified channel IDs"
+  ],
+  "how_to_find_channel_ids": [
+    "Method 1: View Page Source",
+    "  - Visit the YouTube channel page",
+    "  - Right-click and select 'View Page Source'",
+    "  - Search for 'channelId' or 'externalId'",
+    "  - Copy the ID (format: UC...)",
+    "",
+    "Method 2: Channel URL",
+    "  - Some channels show ID in URL: youtube.com/channel/UC...",
+    "  - If URL shows @username, use Method 1",
+    "",
+    "Method 3: YouTube Data API (requires API key)",
+    "  - Use YouTube Data API v3 to search by username",
+    "  - API endpoint: https://www.googleapis.com/youtube/v3/channels?forUsername=..."
+  ]
+}

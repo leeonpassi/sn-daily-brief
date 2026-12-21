@@ -1,0 +1,41 @@
+{
+  "scheduled_job": {
+    "name": "x_snc_daily_brief.SendNewsletter",
+    "description": "Daily Brief - Send Newsletter Job",
+    "run_as": "System",
+    "run_type": "Daily",
+    "run_start": "2024-01-01 06:00:00",
+    "time_zone": "UTC",
+    "active": false,
+    "script": "// Daily Brief - Send Newsletter Job\nvar orchestrator = new DailyBriefOrchestrator();\norchestrator.sendDailyNewsletter();"
+  },
+  "setup_instructions": [
+    "1. Navigate to System Scheduler > Scheduled Jobs > Scheduled Jobs",
+    "2. Click New",
+    "3. Fill in the following:",
+    "   - Name: x_snc_daily_brief.SendNewsletter",
+    "   - Description: Daily Brief - Send Newsletter Job",
+    "   - Run as: System",
+    "4. In the 'When to run' section:",
+    "   - Select 'Run: Daily'",
+    "   - Set time to 06:00:00",
+    "   - Set timezone to UTC (or your preferred timezone)",
+    "5. Check 'Active'",
+    "6. In the 'Script' section, paste the script above",
+    "7. Click Submit",
+    "8. To test immediately, click 'Execute Now' from the form"
+  ],
+  "notes": [
+    "This job runs at 6:00 AM daily, one hour after content collection",
+    "It queries for unsent content from the last 24 hours",
+    "Groups content by category (Developer, Training, Product, etc.)",
+    "Fires the x_snc_daily_brief.send_newsletter event",
+    "Marks sent content items as included_in_digest = true",
+    "If no new content is available, no email is sent"
+  ],
+  "dependencies": [
+    "Content Collection job must run first (5:00 AM)",
+    "Email notification must be configured",
+    "Subscriber list must have active subscribers"
+  ]
+}
