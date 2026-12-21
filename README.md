@@ -16,3 +16,7 @@ Try the [offline RSS companion](tools/local-feed-brief/) to deduplicate sample h
 Use a mail sink and one synthetic subscriber. With both schedules and mail disabled set x_snc_daily_brief.enabled to true and run collection manually. Check duplicate handling on the second run. Inspect generated content for unsafe links or markup before enabling a single test notification. Verify that another run excludes previously delivered items. Keep email disabled until subscriber consent, error handling and delivery tracking are validated.
 
 For rollback set the master property to false and disable both schedules and the notification. Inspect queued events separately. Previously queued mail may still be processed.
+
+## Optional AI editor
+
+Install [DailyBriefEditor](script-includes/DailyBriefEditor.js) alongside the other Script Includes even when ranking is off. The editor selects up to ten distinct HTTPS links and caps each email section at five. See the [audit and migration guide](ARCHITECTURE.md) before changing an existing notification.

@@ -1,31 +1,21 @@
 {
   "event_registration": {
     "name": "x_snc_daily_brief.send_newsletter",
-    "table": "sys_user",
+    "table": "x_snc_daily_brief_newsletter",
     "description": "Triggers the daily brief newsletter email",
     "fired_by": "Scheduled Job or Manual Trigger",
     "suffix": "",
-    "parm1": "JSON string containing grouped content by category",
-    "parm2": "Comma-separated list of content item sys_ids"
+    "parm1": "Ordered content sys_ids, CSV",
+    "parm2": "Unused"
   },
   "setup_instructions": [
     "1. Navigate to System Policy > Events > Registry",
     "2. Click New",
     "3. Fill in:",
     "   - Event name: x_snc_daily_brief.send_newsletter",
-    "   - Table: User [sys_user]",
+    "   - Table: Daily Brief Newsletter [x_snc_daily_brief_newsletter]",
     "   - Description: Triggers the daily brief newsletter email",
     "4. Click Submit",
     "5. Note: This event will be referenced by the Email Notification"
-  ],
-  "event_parameters": {
-    "parm1": {
-      "description": "JSON string containing grouped content",
-      "format": "{\"Developer\": [...], \"Training\": [...], \"Product\": [...], \"Community\": [...], \"YouTube\": [...]}"
-    },
-    "parm2": {
-      "description": "Comma-separated sys_ids of content items",
-      "format": "sys_id1,sys_id2,sys_id3"
-    }
-  }
+  ]
 }

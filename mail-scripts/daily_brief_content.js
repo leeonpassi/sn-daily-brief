@@ -1,16 +1,16 @@
 (function runMailScript(current, template, email, email_action, event) {
 
-    // Parse the grouped content from event.parm1
-    var grouped;
-    try {
-        grouped = JSON.parse(event.parm1);
-    } catch (e) {
-        template.print('<div class="section"><div class="no-content">');
-        template.print('<p>📭 No new content available today.</p>');
-        template.print('<p>Check back tomorrow for the latest ServiceNow updates!</p>');
-        template.print('</div></div>');
-        return;
+    var ids = String(event.parm1).split(',');
+    var rows = [];
+    var gr = new GlideRecord('x_snc_daily_brief_content');
+    for (var k = 0; k < ids.length && k < 10; k++) {
+        if (!/^[a-f0-9]{32}$/.test(ids[k]) || !gr.get(ids[k])) continue;
+        var url = gr.getValue('source_url');
+        if (!/^https:\/\/[a-z0-9.-]+(?:[/?#][^\s<>"']*)?$/i.test(url)) continue;
+        rows.push({title: gr.getValue('title'), description: gr.getValue('description'),
+            source_url: url, source_type: gr.getValue('source_type'), source_category: gr.getValue('source_category')});
     }
+    var grouped = new DailyBriefOrchestrator()._groupByCategory(rows);
 
     var sections = [
         { key: 'Developer', title: '👨‍💻 Developer Updates', badge: 'badge-dev' },

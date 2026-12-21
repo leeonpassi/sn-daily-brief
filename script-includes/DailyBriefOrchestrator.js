@@ -39,29 +39,25 @@ DailyBriefOrchestrator.prototype = {
     sendDailyNewsletter: function() {
         if (gs.getProperty("x_snc_daily_brief.enabled", "false") !== "true") return false;
         // Get unsent content from last 24 hours
-        var content = this._getUnsentContent();
+        var content = new DailyBriefEditor().plan(this._getUnsentContent());
 
         if (content.length === 0) {
             gs.info('DailyBrief: No new content to send');
             return false;
         }
 
-        // Group by category
-        var grouped = this._groupByCategory(content);
-
-        // Trigger the notification event
-        var eventParm1 = JSON.stringify(grouped);
         var eventParm2 = content.map(function(c) { return c.sys_id; }).join(',');
 
         // Create newsletter archive record
         var newsletter = new GlideRecord(this.newsletterTable);
         newsletter.initialize();
         newsletter.send_date = new GlideDateTime();
-        newsletter.status = 'Sending';
-        var newsletterId = newsletter.insert();
+        newsletter.status = 'sending';
+        newsletter.content_items = eventParm2;
+        if (!newsletter.insert()) return false;
 
         // Fire event to trigger notification
-        gs.eventQueue('x_snc_daily_brief.send_newsletter', null, eventParm1, eventParm2);
+        gs.eventQueue('x_snc_daily_brief.send_newsletter', newsletter, eventParm2, "");
 
         // Mark content as included
         this._markContentIncluded(content);
@@ -149,16 +145,10 @@ DailyBriefOrchestrator.prototype = {
             'YouTube': []
         };
 
+        var editor = new DailyBriefEditor();
         for (var i = 0; i < content.length; i++) {
-            var item = content[i];
-            var category = item.source_type === 'YouTube' ? 'YouTube' : item.source_category;
-            if (grouped[category]) {
-                grouped[category].push(item);
-            } else {
-                grouped['Community'].push(item);
-            }
+            grouped[editor.section(content[i])].push(content[i]);
         }
-
         return grouped;
     },
 

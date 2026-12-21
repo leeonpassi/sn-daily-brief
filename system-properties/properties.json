@@ -83,6 +83,18 @@
       "value": "",
       "description": "Admin email for error notifications",
       "suffix": ""
+    },
+    {
+      "name": "x_snc_daily_brief.ai_enabled",
+      "type": "boolean",
+      "value": "false",
+      "description": "Enable editorial ranking"
+    },
+    {
+      "name": "x_snc_daily_brief.model",
+      "type": "string",
+      "value": "llama3.2",
+      "description": "Approved editor model"
     }
   ],
   "setup_instructions": [
