@@ -1,0 +1,5 @@
+<rss version="2.0"><channel>
+<item><title>Testing retrieval offline</title><link>https://example.org/search</link></item>
+<item><title>Testing retrieval offline</title><link>https://example.org/search#intro</link></item>
+<item><title>Routing service requests</title><link>https://example.org/routing</link></item>
+</channel></rss>

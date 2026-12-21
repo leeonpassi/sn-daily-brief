@@ -16,3 +16,4 @@ jobs:
           node-version: '22'
       - run: |
           node verify.cjs
+      - run: cd tools/local-feed-brief && python -m unittest

@@ -2,6 +2,8 @@
 
 Reference implementation for collecting feed items once, grouping them by category and preparing a subscriber digest. This repository contains script sources and configuration blueprints for a sandbox. It does not contain an installable update set.
 
+Try the [offline RSS companion](tools/local-feed-brief/) to deduplicate sample headlines and optionally group them with Ollama. It runs independently of ServiceNow and sends no email.
+
 ## Walkthrough
 
 1. Review [table definitions](tables) for subscribers, content and newsletter runs. Create equivalent records in your own application scope. Replace the example prefix consistently if it differs.
